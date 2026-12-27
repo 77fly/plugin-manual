@@ -118,7 +118,7 @@
 
 <div class="top">
   <h1>插件说明书</h1>
-  <div class="sub">大白话版 · 共 8 个 · 更新 2026-12-27</div>
+  <div class="sub">大白话版 · 共 9 个 · 更新 2026-12-27</div>
 </div>
 
 <div class="tip">
@@ -306,6 +306,28 @@
         <div class="cmdwrap"><code class="cmd">agent-browser skills get core</code><button class="copy" type="button">复制</button></div>
       </div></div>
       <div class="row"><div class="k">注意</div><div class="v warn"><b>千万别加 <span class="mono">--cdp</span> / <span class="mono">--auto-connect</span> / <span class="mono">--profile</span> / <span class="mono">--state</span></b>（这些会碰到 Jerry 自己的 Chrome 和登录状态）；统一用 <span class="mono">--session buddy</span>。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">9</span>
+      <span class="ttl"><span class="name">astroterm <span class="tag ok">已装</span></span><span class="one">终端里的天文馆（在命令行看星空）</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">da-luce/astroterm（2026-12-27 采纳；Jerry 在 HelloGitHub 第 128 期看到后点名要装）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v"><span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\astroterm\astroterm.exe</span>（独立文件夹，版本 v1.2.0，没加 PATH）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">在命令行里用字符画实时星空、行星、星座、月相 —— 终端里的天文馆；纯本地程序，不联网。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <div>看北京的星空：</div>
+        <div class="cmdwrap"><code class="cmd">E:\Jerry-AI-Workspace\astroterm\astroterm.exe --city 北京</code><button class="copy" type="button">复制</button></div>
+        <div>看上海的星空：</div>
+        <div class="cmdwrap"><code class="cmd">E:\Jerry-AI-Workspace\astroterm\astroterm.exe --city 上海</code><button class="copy" type="button">复制</button></div>
+        <div>不加城市的话按经纬度 0 算（海里的一个点）；看全部参数：</div>
+        <div class="cmdwrap"><code class="cmd">E:\Jerry-AI-Workspace\astroterm\astroterm.exe --help</code><button class="copy" type="button">复制</button></div>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">这个文件没有数字签名，Windows 可能弹「未知发布者」提示（SmartScreen），你自己点确认就行 —— 不用绕、也别用管理员身份运行；别放进项目 / 业务文件夹里跑。要重下就用 <a href="https://github.com/da-luce/astroterm/releases/download/v1.2.0/astroterm-win-x86_64.exe" target="_blank" rel="noopener">钉死 v1.2.0 的链接</a>。</div></div>
     </div>
   </details>
 
