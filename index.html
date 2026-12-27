@@ -141,17 +141,18 @@
     </summary>
     <div class="body">
       <div class="row"><div class="k">来源</div><div class="v">Panniantong/Agent-Reach（2026-12-27 采纳）</div></div>
-      <div class="row"><div class="k">装在哪</div><div class="v">已装在电脑上，命令是 <span class="mono">agent-reach</span>（随便哪个窗口都能敲）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">已装在电脑上：<span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\agent-reach\agent-reach.cmd</span>（<b>没加进系统 PATH</b>，所以不能只敲 <span class="mono">agent-reach</span>，每次都要敲全路径）。</div></div>
       <div class="row"><div class="k">是什么</div><div class="v">让 AI 不用登录就能看到网上的公开内容：B站、GitHub、YouTube、普通网页，查到的都是整整齐齐的数据。</div></div>
       <div class="row"><div class="k">怎么用</div><div class="v">
         <div>在 B站搜「python」（换站就换前面的词）：</div>
-        <div class="cmdwrap"><code class="cmd">agent-reach bilibili search python</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">E:\Jerry-AI-Workspace\agent-reach\agent-reach.cmd bilibili search python</code><button class="copy" type="button">复制</button></div>
         <div>读一个网页：</div>
-        <div class="cmdwrap"><code class="cmd">agent-reach read 网址</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">E:\Jerry-AI-Workspace\agent-reach\agent-reach.cmd read 网址</code><button class="copy" type="button">复制</button></div>
         <div>看它都会干啥：</div>
-        <div class="cmdwrap"><code class="cmd">agent-reach channels</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">E:\Jerry-AI-Workspace\agent-reach\agent-reach.cmd channels</code><button class="copy" type="button">复制</button></div>
+        <div>嫌太长：先敲 <span class="mono">cd E:\Jerry-AI-Workspace\agent-reach</span>，之后就能只敲 <span class="mono">.\agent-reach.cmd bilibili search python</span></div>
       </div></div>
-      <div class="row"><div class="k">注意</div><div class="v warn">小红书、Reddit、X 要先登录才能看（还没开，要用得自己在电脑上敲 <span class="mono">agent-reach login 渠道名</span>）；抖音、知乎这个工具没有。</div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">小红书、Reddit、X 要先登录才能看（还没开；先 <span class="mono">add 渠道名</span> 再 <span class="mono">login 渠道名</span>，前面都要带全路径）；抖音、知乎这个工具没有。</div></div>
     </div>
   </details>
 
