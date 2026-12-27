@@ -118,7 +118,7 @@
 
 <div class="top">
   <h1>插件说明书</h1>
-  <div class="sub">大白话版 · 共 6 个 · 更新 2026-12-27</div>
+  <div class="sub">大白话版 · 共 8 个 · 更新 2026-12-27</div>
 </div>
 
 <div class="tip">
@@ -260,6 +260,52 @@
         </ul>
       </div></div>
       <div class="row"><div class="k">注意</div><div class="v">之前是派 Buddy（CodeBuddy）装的。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">7</span>
+      <span class="ttl"><span class="name">ponytail <span class="tag ok">已装</span></span><span class="one">让 AI「用最省事的写法」把活干完</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">DietrichGebert/ponytail（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">只装在总控（Claude）那儿 —— 规则文本在 <span class="mono" style="font-size:13px">C:\Users\Administrator\.orca\bots\bot\skills\ponytail\SKILL.md</span>（旁边还有个 <span class="mono">AGENTS.md</span>）。</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">一套提示词规则，让 AI 当个「懒高级工程师」：能用最小、最省事的改动把事办完，就别多写（有 lite / full / ultra 三档）。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <ul>
+          <li>跟总控说「用 ponytail」或「用最省事的写法」，它就会照着来</li>
+          <li>想看规则原文，直接打开 <span class="mono" style="font-size:13px">C:\Users\Administrator\.orca\bots\bot\skills\ponytail\SKILL.md</span></li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">只拷了官方文本，<b>没</b>装它的插件、也没 npm 全局装（它家插件会往系统里登记 hooks）；只给总控，质疑者没装。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">8</span>
+      <span class="ttl"><span class="name">agent-browser <span class="tag ok">已装</span></span><span class="one">让 AI 用命令开浏览器、点页面</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">vercel-labs/agent-browser（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">Buddy（CodeBuddy）装的；命令是 <span class="mono">agent-browser</span>（版本 0.27.0），自带专用的 Chrome for Testing（159），不会动你平时用的 Chrome。</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">浏览器自动化工具 —— AI 敲几行命令就能打开网页、看页面上有啥、点按钮、拿内容。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <div>打开一个网页：</div>
+        <div class="cmdwrap"><code class="cmd">agent-browser --session buddy open https://example.com</code><button class="copy" type="button">复制</button></div>
+        <div>看页面上有啥能点的：</div>
+        <div class="cmdwrap"><code class="cmd">agent-browser --session buddy snapshot -i</code><button class="copy" type="button">复制</button></div>
+        <div>点编号 @e1 的那个：</div>
+        <div class="cmdwrap"><code class="cmd">agent-browser --session buddy click @e1</code><button class="copy" type="button">复制</button></div>
+        <div>用完关掉：</div>
+        <div class="cmdwrap"><code class="cmd">agent-browser --session buddy close</code><button class="copy" type="button">复制</button></div>
+        <div>看全部用法：</div>
+        <div class="cmdwrap"><code class="cmd">agent-browser skills get core</code><button class="copy" type="button">复制</button></div>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn"><b>千万别加 <span class="mono">--cdp</span> / <span class="mono">--auto-connect</span> / <span class="mono">--profile</span> / <span class="mono">--state</span></b>（这些会碰到 Jerry 自己的 Chrome 和登录状态）；统一用 <span class="mono">--session buddy</span>。</div></div>
     </div>
   </details>
 
