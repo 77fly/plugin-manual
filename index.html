@@ -26,9 +26,12 @@
   .top h1 { font-size: 22px; margin: 0 0 2px; }
   .top .sub { color: var(--muted-foreground, #737373); font-size: 13px; }
 
-  .tools {
-    display: flex; gap: 8px; margin: 10px 0 14px;
+  .tip {
+    background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe;
+    border-radius: var(--radius, 12px); padding: 12px 14px; font-size: 14px; margin: 8px 0 12px;
   }
+
+  .tools { display: flex; gap: 8px; margin: 10px 0 14px; }
   .search {
     flex: 1; min-width: 0;
     background: var(--card, #fafafa);
@@ -71,7 +74,7 @@
   .card.hidden { display: none; }
   .ttl { flex: 1; min-width: 0; }
   .ttl .name { font-weight: 700; font-size: 17px; display: block; }
-  .ttl .one { color: var(--muted-foreground, #737373); font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ttl .one { color: var(--muted-foreground, #737373); font-size: 13px; display: block; }
   .chev { flex: none; color: var(--muted-foreground, #737373); font-size: 12px; transition: transform .15s; }
   .card[open] .chev { transform: rotate(90deg); }
 
@@ -115,11 +118,16 @@
 
 <div class="top">
   <h1>插件说明书</h1>
-  <div class="sub">Muse 每日精选 · 已采纳已装 · 共 6 条 · 更新 2026-12-27</div>
+  <div class="sub">大白话版 · 共 6 个 · 更新 2026-12-27</div>
+</div>
+
+<div class="tip">
+  <b>「敲命令」是什么意思？</b><br>
+  把灰色框里的字复制出来 → 打开电脑的 PowerShell 窗口（按 Win 键，输入 powershell，回车）→ 粘贴进去，按回车。
 </div>
 
 <div class="tools">
-  <input class="search" id="q" type="search" placeholder="搜插件名 / 用途，比如 blender">
+  <input class="search" id="q" type="search" placeholder="搜名字或用途，比如 blender">
   <button class="btn" id="toggleAll" type="button">全部展开</button>
 </div>
 
@@ -128,125 +136,130 @@
   <details class="card">
     <summary>
       <span class="num">1</span>
-      <span class="ttl"><span class="name">Agent-Reach <span class="tag ok">已装</span></span><span class="one">联网检索 CLI · 不登录抓公开内容</span></span>
+      <span class="ttl"><span class="name">Agent-Reach <span class="tag ok">已装</span></span><span class="one">给 AI 的「上网眼睛」</span></span>
       <span class="chev">▶</span>
     </summary>
     <div class="body">
       <div class="row"><div class="k">来源</div><div class="v">Panniantong/Agent-Reach（2026-12-27 采纳）</div></div>
-      <div class="row"><div class="k">装在哪</div><div class="v mono" style="font-size:14px">E:\Jerry-AI-Workspace\agent-reach\agent-reach.cmd（已在 PATH）</div></div>
-      <div class="row"><div class="k">是什么</div><div class="v">让 AI 不登录就能抓公开内容（B站 / V2EX / GitHub / YouTube / 网页），输出全是 JSON。</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">已装在电脑上，命令是 <span class="mono">agent-reach</span>（随便哪个窗口都能敲）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">让 AI 不用登录就能看到网上的公开内容：B站、GitHub、YouTube、普通网页，查到的都是整整齐齐的数据。</div></div>
       <div class="row"><div class="k">怎么用</div><div class="v">
-        <div class="cmdwrap"><code class="cmd">agent-reach help</code><button class="copy" type="button">复制</button></div>
-        <div class="cmdwrap"><code class="cmd">agent-reach &lt;子命令&gt; ...</code><button class="copy" type="button">复制</button></div>
-        <div>直接敲就行（PATH 里有）。要开别的渠道时：</div>
-        <div class="cmdwrap"><code class="cmd">agent-reach login &lt;channel&gt;</code><button class="copy" type="button">复制</button></div>
+        <div>在 B站搜「python」（换站就换前面的词）：</div>
+        <div class="cmdwrap"><code class="cmd">agent-reach bilibili search python</code><button class="copy" type="button">复制</button></div>
+        <div>读一个网页：</div>
+        <div class="cmdwrap"><code class="cmd">agent-reach read 网址</code><button class="copy" type="button">复制</button></div>
+        <div>看它都会干啥：</div>
+        <div class="cmdwrap"><code class="cmd">agent-reach channels</code><button class="copy" type="button">复制</button></div>
       </div></div>
-      <div class="row"><div class="k">注意</div><div class="v warn">小红书、Reddit、X 还没开（要登录，得 Jerry 自己在窗口里敲 login）；开源版没有抖音、知乎。</div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">小红书、Reddit、X 要先登录才能看（还没开，要用得自己在电脑上敲 <span class="mono">agent-reach login 渠道名</span>）；抖音、知乎这个工具没有。</div></div>
     </div>
   </details>
 
   <details class="card">
     <summary>
       <span class="num">2</span>
-      <span class="ttl"><span class="name">sculta <span class="tag ok">已装</span></span><span class="one">3D 快速预览 / 预检</span></span>
+      <span class="ttl"><span class="name">sculta <span class="tag ok">已装</span></span><span class="one">3D 模型「快速看个大概」的小工具</span></span>
       <span class="chev">▶</span>
     </summary>
     <div class="body">
       <div class="row"><div class="k">来源</div><div class="v">wrong-nebula/sculta（2026-12-27 采纳）</div></div>
-      <div class="row"><div class="k">装在哪</div><div class="v">npm 全局 <span class="mono">sculta-3d@0.5.1</span>（WASM 版，命令 <span class="mono">sculta</span>）</div></div>
-      <div class="row"><div class="k">是什么</div><div class="v">0.3 秒出四视图 / 剖面 / 线框，还能转 OBJ / STL 做预检；不能代替 Blender 最终渲染。</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">已装在电脑上，命令是 <span class="mono">sculta</span>（版本 0.5.1）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">3D 模型文件 0.3 秒就能出四视图 / 剖面 / 线框图，还能转成 OBJ / STL 文件；看个大概很快，但代替不了 Blender 做最终漂亮渲染。</div></div>
       <div class="row"><div class="k">怎么用</div><div class="v">
+        <div>看版本：</div>
         <div class="cmdwrap"><code class="cmd">sculta --version</code><button class="copy" type="button">复制</button></div>
-        <div>我们的场景带非流形边 → 要加 <span class="mono">--no-strict</span>：</div>
-        <div class="cmdwrap"><code class="cmd">sculta --no-strict &lt;文件&gt;</code><button class="copy" type="button">复制</button></div>
-        <div>样例：<span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\sculta-试跑-20261227\</span></div>
+        <div>用我们的场景跑要加 <span class="mono">--no-strict</span>（我们的模型有些边没封严，不加会报错）。以前的试跑样例：<span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\sculta-试跑-20261227\</span></div>
       </div></div>
-      <div class="row"><div class="k">注意</div><div class="v warn"><b>别用 sculta 导出覆盖带贴图的主 GLB（会丢贴图）</b>；不支持玻璃半透明。</div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn"><b>千万别用 sculta 导出覆盖带贴图的主 GLB 文件，贴图会丢</b>；它画不了玻璃那种半透明。</div></div>
     </div>
   </details>
 
   <details class="card">
     <summary>
       <span class="num">3</span>
-      <span class="ttl"><span class="name">OpenSpec <span class="tag ok">已装</span></span><span class="one">规格驱动开发 CLI · 先写规格再实现</span></span>
+      <span class="ttl"><span class="name">OpenSpec <span class="tag ok">已装</span></span><span class="one">让 AI「先写清单，再干活」</span></span>
       <span class="chev">▶</span>
     </summary>
     <div class="body">
       <div class="row"><div class="k">来源</div><div class="v">Fission-AI/OpenSpec（2026-12-27 采纳）</div></div>
-      <div class="row"><div class="k">装在哪</div><div class="v">npm 全局 <span class="mono">@fission-ai/openspec@2.4.2</span>（命令 <span class="mono">openspec</span>，Node v26.13.0）</div></div>
-      <div class="row"><div class="k">是什么</div><div class="v">AI 原生的「先写规格、再实现」开发工具：需求写成 spec / change，再照着做。</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">已装在电脑上，命令是 <span class="mono">openspec</span>（版本 2.4.2）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">像写菜谱 —— 先让 AI 把「要做什么」一条条写下来，再照着做，就不容易做到一半跑偏。</div></div>
       <div class="row"><div class="k">怎么用</div><div class="v">
-        <div class="cmdwrap"><code class="cmd">openspec --version</code><button class="copy" type="button">复制</button></div>
-        <div class="cmdwrap"><code class="cmd">openspec init [path]</code><button class="copy" type="button">复制</button></div>
+        <div>在项目文件夹里打开这个功能：</div>
+        <div class="cmdwrap"><code class="cmd">openspec init</code><button class="copy" type="button">复制</button></div>
+        <div>看写了哪些清单 / 看总面板 / 检查有没有写错：</div>
         <div class="cmdwrap"><code class="cmd">openspec list</code><button class="copy" type="button">复制</button></div>
         <div class="cmdwrap"><code class="cmd">openspec view</code><button class="copy" type="button">复制</button></div>
         <div class="cmdwrap"><code class="cmd">openspec validate</code><button class="copy" type="button">复制</button></div>
-        <div>细看：<span class="mono">openspec change --help</span>、<span class="mono">openspec spec --help</span></div>
+        <div>看全部功能：</div>
+        <div class="cmdwrap"><code class="cmd">openspec --help</code><button class="copy" type="button">复制</button></div>
       </div></div>
-      <div class="row"><div class="k">注意</div><div class="v warn">还没在项目里实际用过，待试。</div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">还没在项目里真正用过，待试。</div></div>
     </div>
   </details>
 
   <details class="card">
     <summary>
       <span class="num">4</span>
-      <span class="ttl"><span class="name">mcp-for-blender <span class="tag ok">已装</span></span><span class="one">让 Codex 用 MCP 直接操作 Blender</span></span>
+      <span class="ttl"><span class="name">mcp-for-blender <span class="tag ok">已装</span></span><span class="one">让 AI 直接操作 Blender</span></span>
       <span class="chev">▶</span>
     </summary>
     <div class="body">
       <div class="row"><div class="k">来源</div><div class="v">ahujasid/mcp-for-blender（2026-12-27 采纳）</div></div>
-      <div class="row"><div class="k">装在哪</div><div class="v">
+      <div class="row"><div class="k">装在哪</div><div class="v">三样都已装好：
         <ul>
-          <li><span class="mono">uv</span> 0.14.0：<span class="mono" style="font-size:13px">C:\Users\Administrator\.local\bin\uv.exe</span> / <span class="mono">uvx.exe</span></li>
-          <li>Blender 插件 <span class="mono">blender_mcp.py</span> 2.11（Blender 4.5 用户插件里，已启用）</li>
-          <li>Codex MCP 列表里 <span class="mono">blender</span> 已 enabled</li>
+          <li>小工具 <span class="mono">uv</span>（在 <span class="mono" style="font-size:13px">C:\Users\Administrator\.local\bin\</span> 里）</li>
+          <li>Blender 插件「blender_mcp」2.11（Blender 里已启用）</li>
+          <li>Codex 里已接上名为 <span class="mono">blender</span> 的通道</li>
         </ul>
       </div></div>
-      <div class="row"><div class="k">是什么</div><div class="v">Blender 的 MCP server；AI 通过它读场景、跑操作（get_scene_info 等）。</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">给 AI 和 Blender 之间拉一根「电话线」：AI 可以问 Blender 现在场景里有什么，也能让它动手做。</div></div>
       <div class="row"><div class="k">怎么用</div><div class="v">
         <ol>
-          <li>先开着 Blender（4.5.18 便携版），插件里开 MCP server → 监听 <span class="mono">127.0.0.1:9876</span></li>
-          <li>用 Codex 3D 工作区会话 <span class="mono">f49b0910-…</span>（要新开会话才会加载 MCP；旧会话要换新）</li>
+          <li>先打开 Blender（4.5.18 便携版），在插件里启动 MCP server（它会在 <span class="mono">127.0.0.1:9876</span> 等着）</li>
+          <li>新开一个 Codex 的 3D 工作区会话（旧会话不认这根电话线）</li>
+          <li>想确认接上了，敲这个，看到 blender 是 enabled 就对了：</li>
         </ol>
         <div class="cmdwrap"><code class="cmd">codex mcp list</code><button class="copy" type="button">复制</button></div>
-        <div>已实测：get_addon_status（插件 2.11）、get_scene_info 成功。</div>
+        <div>已实测：问插件状态、读场景内容都成功。</div>
       </div></div>
-      <div class="row"><div class="k">注意</div><div class="v warn">Blender 关着就连不上；uv 升级后要重新复制到 <span class="mono">.local\bin</span>；修复报告：<span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\mcp-for-blender-修复-20261227.md</span></div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">Blender 没开就连不上；以后升级了 uv，要重新复制回 <span class="mono">.local\bin</span>；修它的记录：<span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\mcp-for-blender-修复-20261227.md</span></div></div>
     </div>
   </details>
 
   <details class="card">
     <summary>
       <span class="num">5</span>
-      <span class="ttl"><span class="name">it-tools <span class="tag web">免装 · 网页版</span></span><span class="one">网页小工具箱</span></span>
+      <span class="ttl"><span class="name">it-tools <span class="tag web">免装 · 网页版</span></span><span class="one">免费网页小工具箱</span></span>
       <span class="chev">▶</span>
     </summary>
     <div class="body">
       <div class="row"><div class="k">来源</div><div class="v">CorentinTh/it-tools（2026-12-27 采纳）</div></div>
-      <div class="row"><div class="k">怎么用</div><div class="v">浏览器直接开 <a href="https://it-tools.tech" target="_blank" rel="noopener">https://it-tools.tech</a></div></div>
-      <div class="row"><div class="k">里面有什么</div><div class="v">JSON 格式化、编码解码、时间戳、正则、哈希……常用小工具一堆。</div></div>
-      <div class="row"><div class="k">注意</div><div class="v">不用装，网页版。</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">不用装，网页版。</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">一个网站上集齐了几百个常用小工具。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">浏览器打开 <a href="https://it-tools.tech" target="_blank" rel="noopener">https://it-tools.tech</a>，要啥点啥。</div></div>
+      <div class="row"><div class="k">注意</div><div class="v">里面有 JSON 格式化、编码解码、时间戳、正则、哈希……常用的都有。</div></div>
     </div>
   </details>
 
   <details class="card">
     <summary>
       <span class="num">6</span>
-      <span class="ttl"><span class="name">PowerToys <span class="tag ok">已装</span></span><span class="one">Windows 效率工具集</span></span>
+      <span class="ttl"><span class="name">PowerToys <span class="tag ok">已装</span></span><span class="one">微软的 Windows 小工具箱</span></span>
       <span class="chev">▶</span>
     </summary>
     <div class="body">
       <div class="row"><div class="k">来源</div><div class="v">microsoft/PowerToys（2026-12-27 采纳）</div></div>
-      <div class="row"><div class="k">装在哪</div><div class="v"><span class="mono" style="font-size:14px">C:\Program Files\PowerToys</span>，v0.103.3551.0</div></div>
-      <div class="row"><div class="k">是什么</div><div class="v">微软的 Windows 小工具箱。</div></div>
-      <div class="row"><div class="k">怎么用</div><div class="v">开始菜单打开 PowerToys 设置，常见模块：
+      <div class="row"><div class="k">装在哪</div><div class="v">已装在电脑上（<span class="mono" style="font-size:14px">C:\Program Files\PowerToys</span>，版本 v0.103.3551.0）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">微软官方的一堆 Windows 小工具合集。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
         <ul>
-          <li>PowerToys Run（快捷启动，默认 <span class="mono">Alt+Space</span>）</li>
-          <li>文本提取、FancyZones 窗口布局、取色器……</li>
-          <li>每个模块的快捷键在设置里看</li>
+          <li>开始菜单搜「PowerToys」打开设置</li>
+          <li>最常用：PowerToys Run —— 按 <span class="mono">Alt+Space</span> 快速启动任何软件 / 找文件</li>
+          <li>还有：文本提取（把屏幕上的字变成能复制的）、FancyZones 窗口分区、取色器……</li>
         </ul>
       </div></div>
-      <div class="row"><div class="k">注意</div><div class="v">之前派 Buddy（CodeBuddy）装的。</div></div>
+      <div class="row"><div class="k">注意</div><div class="v">之前是派 Buddy（CodeBuddy）装的。</div></div>
     </div>
   </details>
 
