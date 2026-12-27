@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>插件说明书 · 手机版</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="插件说明书">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E书%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: var(--font-sans, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  code, .mono { font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace); }
+
+  .top { padding: 4px 0 10px; }
+  .top h1 { font-size: 22px; margin: 0 0 2px; }
+  .top .sub { color: var(--muted-foreground, #737373); font-size: 13px; }
+
+  .tools {
+    display: flex; gap: 8px; margin: 10px 0 14px;
+  }
+  .search {
+    flex: 1; min-width: 0;
+    background: var(--card, #fafafa);
+    color: var(--foreground, #171717);
+    border: 1px solid var(--border, #e5e5e5);
+    border-radius: var(--radius, 12px);
+    padding: 11px 14px; font-size: 16px; outline: none;
+  }
+  .search:focus { border-color: var(--ring, #2563eb); }
+  .btn {
+    background: var(--secondary, #f2f2f2);
+    color: var(--secondary-foreground, #171717);
+    border: 1px solid var(--border, #e5e5e5);
+    border-radius: var(--radius, 12px);
+    padding: 10px 12px; font-size: 14px; cursor: pointer; white-space: nowrap;
+  }
+  .btn:active { opacity: .7; }
+
+  .card {
+    background: var(--card, #fafafa);
+    border: 1px solid var(--border, #e5e5e5);
+    border-radius: var(--radius, 12px);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px;
+    display: flex; align-items: center; gap: 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card > summary::-webkit-details-marker { display: none; }
+  .num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--primary, #2563eb); color: var(--primary-foreground, #fff);
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card.hidden { display: none; }
+  .ttl { flex: 1; min-width: 0; }
+  .ttl .name { font-weight: 700; font-size: 17px; display: block; }
+  .ttl .one { color: var(--muted-foreground, #737373); font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chev { flex: none; color: var(--muted-foreground, #737373); font-size: 12px; transition: transform .15s; }
+  .card[open] .chev { transform: rotate(90deg); }
+
+  .body { padding: 0 16px 16px; border-top: 1px solid var(--border, #e5e5e5); padding-top: 12px; }
+  .row { margin: 10px 0; }
+  .k { font-size: 12px; font-weight: 700; color: var(--muted-foreground, #737373); letter-spacing: .04em; margin-bottom: 2px; }
+  .v { font-size: 15px; }
+  .v ol, .v ul { margin: 4px 0; padding-left: 20px; }
+  .v li { margin: 4px 0; }
+
+  .tag {
+    display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+    background: var(--secondary, #f2f2f2); color: var(--secondary-foreground, #171717);
+    margin-left: 6px; font-weight: 500; vertical-align: 2px;
+  }
+  .tag.ok { background: #dcfce7; color: #166534; }
+  .tag.web { background: #e0f2fe; color: #075985; }
+
+  .cmdwrap { position: relative; margin: 6px 0; }
+  .cmd {
+    display: block; padding: 10px 68px 10px 12px;
+    background: var(--muted, #f5f5f5);
+    border: 1px solid var(--border, #e5e5e5);
+    border-radius: 10px;
+    font-size: 14px; word-break: break-all; white-space: pre-wrap;
+  }
+  .copy {
+    position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+    font-size: 12px; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border, #e5e5e5);
+    background: var(--secondary, #f2f2f2); color: var(--secondary-foreground, #171717);
+  }
+  .copy.done { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .warn { color: #b45309; }
+  a { color: var(--primary, #2563eb); word-break: break-all; }
+  .empty { color: var(--muted-foreground, #737373); text-align: center; padding: 24px 0; display: none; }
+  .foot { color: var(--muted-foreground, #737373); font-size: 12px; padding: 10px 2px 6px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>插件说明书</h1>
+  <div class="sub">Muse 每日精选 · 已采纳已装 · 共 6 条 · 更新 2026-12-27</div>
+</div>
+
+<div class="tools">
+  <input class="search" id="q" type="search" placeholder="搜插件名 / 用途，比如 blender">
+  <button class="btn" id="toggleAll" type="button">全部展开</button>
+</div>
+
+<div id="list">
+
+  <details class="card">
+    <summary>
+      <span class="num">1</span>
+      <span class="ttl"><span class="name">Agent-Reach <span class="tag ok">已装</span></span><span class="one">联网检索 CLI · 不登录抓公开内容</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">Panniantong/Agent-Reach（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v mono" style="font-size:14px">E:\Jerry-AI-Workspace\agent-reach\agent-reach.cmd（已在 PATH）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">让 AI 不登录就能抓公开内容（B站 / V2EX / GitHub / YouTube / 网页），输出全是 JSON。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <div class="cmdwrap"><code class="cmd">agent-reach help</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">agent-reach &lt;子命令&gt; ...</code><button class="copy" type="button">复制</button></div>
+        <div>直接敲就行（PATH 里有）。要开别的渠道时：</div>
+        <div class="cmdwrap"><code class="cmd">agent-reach login &lt;channel&gt;</code><button class="copy" type="button">复制</button></div>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">小红书、Reddit、X 还没开（要登录，得 Jerry 自己在窗口里敲 login）；开源版没有抖音、知乎。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">2</span>
+      <span class="ttl"><span class="name">sculta <span class="tag ok">已装</span></span><span class="one">3D 快速预览 / 预检</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">wrong-nebula/sculta（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">npm 全局 <span class="mono">sculta-3d@0.5.1</span>（WASM 版，命令 <span class="mono">sculta</span>）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">0.3 秒出四视图 / 剖面 / 线框，还能转 OBJ / STL 做预检；不能代替 Blender 最终渲染。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <div class="cmdwrap"><code class="cmd">sculta --version</code><button class="copy" type="button">复制</button></div>
+        <div>我们的场景带非流形边 → 要加 <span class="mono">--no-strict</span>：</div>
+        <div class="cmdwrap"><code class="cmd">sculta --no-strict &lt;文件&gt;</code><button class="copy" type="button">复制</button></div>
+        <div>样例：<span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\sculta-试跑-20261227\</span></div>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn"><b>别用 sculta 导出覆盖带贴图的主 GLB（会丢贴图）</b>；不支持玻璃半透明。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">3</span>
+      <span class="ttl"><span class="name">OpenSpec <span class="tag ok">已装</span></span><span class="one">规格驱动开发 CLI · 先写规格再实现</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">Fission-AI/OpenSpec（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">npm 全局 <span class="mono">@fission-ai/openspec@2.4.2</span>（命令 <span class="mono">openspec</span>，Node v26.13.0）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">AI 原生的「先写规格、再实现」开发工具：需求写成 spec / change，再照着做。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <div class="cmdwrap"><code class="cmd">openspec --version</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">openspec init [path]</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">openspec list</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">openspec view</code><button class="copy" type="button">复制</button></div>
+        <div class="cmdwrap"><code class="cmd">openspec validate</code><button class="copy" type="button">复制</button></div>
+        <div>细看：<span class="mono">openspec change --help</span>、<span class="mono">openspec spec --help</span></div>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">还没在项目里实际用过，待试。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">4</span>
+      <span class="ttl"><span class="name">mcp-for-blender <span class="tag ok">已装</span></span><span class="one">让 Codex 用 MCP 直接操作 Blender</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">ahujasid/mcp-for-blender（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">
+        <ul>
+          <li><span class="mono">uv</span> 0.14.0：<span class="mono" style="font-size:13px">C:\Users\Administrator\.local\bin\uv.exe</span> / <span class="mono">uvx.exe</span></li>
+          <li>Blender 插件 <span class="mono">blender_mcp.py</span> 2.11（Blender 4.5 用户插件里，已启用）</li>
+          <li>Codex MCP 列表里 <span class="mono">blender</span> 已 enabled</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">Blender 的 MCP server；AI 通过它读场景、跑操作（get_scene_info 等）。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <ol>
+          <li>先开着 Blender（4.5.18 便携版），插件里开 MCP server → 监听 <span class="mono">127.0.0.1:9876</span></li>
+          <li>用 Codex 3D 工作区会话 <span class="mono">f49b0910-…</span>（要新开会话才会加载 MCP；旧会话要换新）</li>
+        </ol>
+        <div class="cmdwrap"><code class="cmd">codex mcp list</code><button class="copy" type="button">复制</button></div>
+        <div>已实测：get_addon_status（插件 2.11）、get_scene_info 成功。</div>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">Blender 关着就连不上；uv 升级后要重新复制到 <span class="mono">.local\bin</span>；修复报告：<span class="mono" style="font-size:13px">E:\Jerry-AI-Workspace\mcp-for-blender-修复-20261227.md</span></div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">5</span>
+      <span class="ttl"><span class="name">it-tools <span class="tag web">免装 · 网页版</span></span><span class="one">网页小工具箱</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">CorentinTh/it-tools（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">浏览器直接开 <a href="https://it-tools.tech" target="_blank" rel="noopener">https://it-tools.tech</a></div></div>
+      <div class="row"><div class="k">里面有什么</div><div class="v">JSON 格式化、编码解码、时间戳、正则、哈希……常用小工具一堆。</div></div>
+      <div class="row"><div class="k">注意</div><div class="v">不用装，网页版。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">6</span>
+      <span class="ttl"><span class="name">PowerToys <span class="tag ok">已装</span></span><span class="one">Windows 效率工具集</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">microsoft/PowerToys（2026-12-27 采纳）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v"><span class="mono" style="font-size:14px">C:\Program Files\PowerToys</span>，v0.103.3551.0</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">微软的 Windows 小工具箱。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">开始菜单打开 PowerToys 设置，常见模块：
+        <ul>
+          <li>PowerToys Run（快捷启动，默认 <span class="mono">Alt+Space</span>）</li>
+          <li>文本提取、FancyZones 窗口布局、取色器……</li>
+          <li>每个模块的快捷键在设置里看</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v">之前派 Buddy（CodeBuddy）装的。</div></div>
+    </div>
+  </details>
+
+  <div class="empty" id="empty">没找到，换个词试试</div>
+</div>
+
+<div class="foot">来源文件：E:\GitHub精选\插件说明书.md · 新插件装好会自动补进来</div>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var toggleAll = document.getElementById('toggleAll');
+  var empty = document.getElementById('empty');
+
+  q.addEventListener('input', function () {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hit = !term || c.textContent.toLowerCase().indexOf(term) !== -1;
+      c.classList.toggle('hidden', !hit);
+      if (term && hit) c.open = true;
+      if (hit) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  });
+
+  toggleAll.addEventListener('click', function () {
+    var anyClosed = cards.some(function (c) { return !c.classList.contains('hidden') && !c.open; });
+    cards.forEach(function (c) { if (!c.classList.contains('hidden')) c.open = anyClosed; });
+    toggleAll.textContent = anyClosed ? '全部收起' : '全部展开';
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.copy') : null;
+    if (!btn) return;
+    var text = btn.parentElement.querySelector('.cmd').textContent;
+    function done(ok) {
+      btn.textContent = ok ? '已复制' : '复制失败';
+      if (ok) btn.classList.add('done');
+      setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta); done(ok);
+      } catch (err) { done(false); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
