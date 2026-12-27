@@ -118,7 +118,7 @@
 
 <div class="top">
   <h1>插件说明书</h1>
-  <div class="sub">大白话版 · 共 8 个 · 更新 2026-12-27</div>
+  <div class="sub">大白话版 · 共 9 个 · 更新 2026-12-28</div>
 </div>
 
 <div class="tip">
@@ -306,6 +306,27 @@
         <div class="cmdwrap"><code class="cmd">agent-browser skills get core</code><button class="copy" type="button">复制</button></div>
       </div></div>
       <div class="row"><div class="k">注意</div><div class="v warn"><b>千万别加 <span class="mono">--cdp</span> / <span class="mono">--auto-connect</span> / <span class="mono">--profile</span> / <span class="mono">--state</span></b>（这些会碰到 Jerry 自己的 Chrome 和登录状态）；统一用 <span class="mono">--session buddy</span>。</div></div>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>
+      <span class="num">9</span>
+      <span class="ttl"><span class="name">dsh-checkin-all <span class="tag ok">已装</span></span><span class="one">每天自动签到领积分的插件（DeepSeek Harness 用）</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="row"><div class="k">来源</div><div class="v">AIcivilization/dsh-checkin-all（2026-12-28 采纳；Jerry 问「有没有一键领各模型积分的 skills」后拍板试这个）</div></div>
+      <div class="row"><div class="k">装在哪</div><div class="v">装在 DeepSeek Harness 桌面版里，版本 1.5.15（<span class="mono" style="font-size:13px">C:\Users\Administrator\.dsh\profiles\desktop</span>）</div></div>
+      <div class="row"><div class="k">是什么</div><div class="v">每天自动帮你去一堆国内 AI 平台签到领积分 —— MiniMax Code、WPS 灵犀、百度 DuMate、AStudio、Qoder、Trae、豆包、华为 CodeArts、腾讯 WorkBuddy、商汤小浣熊、天翼 AI、OfficeAce、有道 LobsterAI 等；还会提醒 Epic 每周免费游戏；支持多账号。</div></div>
+      <div class="row"><div class="k">怎么用</div><div class="v">
+        <ol>
+          <li>打开 DeepSeek Harness 桌面版</li>
+          <li>对话页右侧栏 →「更多」→「自动签到」（或「设置 → 自动签到」）</li>
+          <li>在面板里勾上要签到的服务就行；默认每天 09:00（北京时间）自动签，错过也会补签</li>
+        </ol>
+      </div></div>
+      <div class="row"><div class="k">注意</div><div class="v warn">这是非官方功能，靠你电脑上的登录状态去调各家的签到接口，有账号风控 / 封号风险，怕的话只勾常用的几个；豆包那条在你点「从本机找」时会读浏览器 / 豆包电脑版的登录信息（只限 doubao.com），WPS 灵犀会读 wps.cn 的登录 cookie；桌面版里另外 6 个旧插件会报「不兼容」警告，跟这个无关；CreditDaddy 没装。</div></div>
     </div>
   </details>
 
